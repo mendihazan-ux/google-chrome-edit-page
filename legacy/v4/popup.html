@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header>
+  <div>
+    <h1>עריכת תוכן אתר</h1>
+    <p id="status">כל טקסט בדף יהפוך לניתן לעריכה</p>
+  </div>
+  <label class="sw big" title="הפעלה / כיבוי עריכת טקסט"><input type="checkbox" id="edit"><i></i></label>
+</header>
+
+<p id="blocked">כרום לא מאפשר לערוך דף זה. נסו באתר רגיל.</p>
+
+<main>
+  <section class="tools">
+    <button class="tool" data-tool="highlight" data-i="mark" title="צביעת רקע בצבע מרקר">מרקר</button>
+    <button class="tool" data-tool="color" data-i="ink" title="שינוי צבע הטקסט">צבע טקסט</button>
+    <button class="tool" data-tool="frame" data-i="frame" title="מסגרת צבעונית להדגשה, למשל במדריכים">מסגרת</button>
+    <button class="tool" data-tool="blur" data-i="drop" title="טשטוש, למשל לפני צילום מסך">טשטוש</button>
+    <button class="tool" data-tool="redact" data-i="bar" title="פס שחור מלא">השחרה</button>
+    <button class="tool" data-tool="hide" data-i="eyeoff" title="העלמה, המקום נשאר ריק">הסתרה</button>
+    <button class="tool" data-tool="delete" data-i="trash" title="הסרה מהדף, התוכן שאחריו עולה למעלה">מחיקה</button>
+    <button class="tool" data-tool="image" data-i="img" title="לחיצה על תמונה בדף והחלפתה בתמונה אחרת">החלפת תמונה</button>
+  </section>
+
+  <div class="tune" id="tune" hidden>
+    <label class="line" data-for="blur"><span>עוצמת טשטוש</span>
+      <span class="rng"><input type="range" id="blur" min="1" max="20"><output id="blurV"></output></span></label>
+    <div class="line" data-for="highlight"><span>צבע מרקר</span><span class="colors" data-k="color"></span></div>
+    <div class="line" data-for="color frame"><span>צבע</span><span class="colors" data-k="ink"></span></div>
+  </div>
+
+  <p class="hint">סמנו טקסט בדף ואז בחרו כלי, והאפקט יחול רק על הטקסט המסומן. בלי סימון, בוחרים רכיב שלם בלחיצה.</p>
+
+  <div class="row">
+    <button id="undo" class="ghost" data-i="undo">ביטול פעולה</button>
+    <button id="clear" class="ghost" data-i="eraser">ניקוי אפקטים</button>
+  </div>
+
+  <details open>
+    <summary>הצגת הגרסה הערוכה בכל כניסה</summary>
+    <p class="hint">הדף הזה יוצג בדיוק כפי שהוא עכשיו בכל פעם שתיכנסו אליו, גם בלי לפתוח את התוסף, עד שתבטלו כאן. בדפים דינמיים מאוד, חלק מהכפתורים בגרסה השמורה עלולים לא לעבוד.</p>
+    <button id="keep" class="primary wide">שמירת הדף כפי שהוא עכשיו</button>
+    <div id="kept" hidden>
+      <p class="ok" id="keptTxt"></p>
+      <button id="unkeep" class="ghost wide">ביטול והחזרת הדף המקורי</button>
+    </div>
+  </details>
+
+  <details>
+    <summary>חיפוש והחלפה</summary>
+    <input id="q" placeholder="טקסט לחיפוש בדף">
+    <input id="r" placeholder="להחליף ב־">
+    <div class="opts">
+      <label class="chip" title="באנגלית: ‎Apple‎ ו־‎apple‎ ייחשבו שונים. בעברית אין השפעה."><input type="checkbox" id="cs"><span>הבחנה בין A ל־a</span></label>
+      <label class="chip" title="למתקדמים: תבניות חיפוש. למשל ‎\d+‎ מוצא כל מספר"><input type="checkbox" id="rx"><span>תבנית מתקדמת (Regex)</span></label>
+      <span id="count"></span>
+    </div>
+    <div class="row">
+      <button id="replace" class="primary">החלפה עכשיו</button>
+      <button id="save" class="ghost" title="ההחלפה תתבצע אוטומטית בכל כניסה לאתר הזה">החלפה קבועה באתר</button>
+    </div>
+    <div id="rulesBox" hidden>
+      <label class="line"><span>החלפות קבועות באתר פעילות</span><span class="sw"><input type="checkbox" id="auto"><i></i></span></label>
+      <ul id="rules"></ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>אפשרויות</summary>
+    <label class="line"><span>חסימת קישורים בזמן עריכה</span><span class="sw"><input type="checkbox" id="links"><i></i></span></label>
+    <label class="line"><span>הסתרת קווי בדיקת איות</span><span class="sw"><input type="checkbox" id="spell"><i></i></span></label>
+    <label class="line"><span>סימון רכיבים במעבר עכבר</span><span class="sw"><input type="checkbox" id="outline"><i></i></span></label>
+  </details>
+
+  <details>
+    <summary>קיצורי מקלדת</summary>
+    <ul id="kbd"></ul>
+    <button id="keys" class="ghost wide">שינוי קיצורים</button>
+  </details>
+
+  <footer>
+    <button id="shot" data-i="cam" title="צילום כל מה שמוצג במסך">צילום מסך</button>
+    <button id="shotEl" data-i="crop" title="לחיצה על רכיב בדף וצילום שלו בלבד">צילום רכיב</button>
+    <button id="copy" data-i="copy" title="העתקת צילום מסך ללוח">העתקה</button>
+    <button id="html" data-i="down" title="שמירת הדף הערוך כקובץ HTML">HTML</button>
+    <button id="reload" data-i="reload" title="רענון הדף וביטול השינויים שלא נשמרו">רענון</button>
+  </footer>
+  <a id="star" href="https://github.com/mendihazan-ux/google-chrome-edit-page" target="_blank" rel="noopener">אהבתם? שימו כוכב! <span>★</span></a>
+</main>
+<div id="toast"></div>
+<script src="popup.js"></script>
+</body>
+</html>

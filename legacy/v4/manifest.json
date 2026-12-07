@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "name": "עריכת תוכן אתר",
+  "description": "עריכת כל טקסט בדף, מחיקה, טשטוש והשחרה של רכיבים, החלפת תמונות, חיפוש והחלפה, צילום מסך ושמירה.",
+  "version": "4.0.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "storage",
+    "unlimitedStorage",
+    "downloads"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "עריכת תוכן אתר",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "toggle-edit": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "הפעלה / כיבוי עריכת טקסט"
+    },
+    "pick-blur": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "מצב טשטוש רכיבים"
+    },
+    "pick-redact": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "מצב השחרת רכיבים"
+    },
+    "pick-delete": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "מצב מחיקת רכיבים"
+    },
+    "pick-hide": {
+      "description": "מצב הסתרת רכיבים"
+    },
+    "pick-highlight": {
+      "description": "מצב מרקר"
+    },
+    "pick-image": {
+      "description": "מצב החלפת תמונה"
+    },
+    "undo": {
+      "description": "ביטול הפעולה האחרונה"
+    },
+    "pick-color": {
+      "description": "מצב צבע טקסט"
+    },
+    "pick-frame": {
+      "description": "מצב מסגרת"
+    },
+    "pick-shot": {
+      "description": "צילום רכיב"
+    }
+  }
+}
