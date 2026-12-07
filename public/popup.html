@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+:root{--bg:#fff;--fg:#18181b;--mut:#71717a;--ok:#16a34a;--bad:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--fg:#fafafa;--mut:#a1a1aa;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+body{margin:0;width:300px;padding:16px;background:var(--bg);color:var(--fg);font:13px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+h1{margin:0;font-size:15px}
+#version{color:var(--mut);font-size:12px}
+#status{margin-top:10px}
+#status.ok{color:var(--ok)} #status.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<h1>עריכת תוכן אתר</h1>
+<div id="version"></div>
+<div id="status">בודק…</div>
+<script src="popup.js"></script>
+</body>
+</html>
