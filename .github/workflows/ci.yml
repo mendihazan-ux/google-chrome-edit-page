@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: אריזת התוסף
+        run: cd dist && zip -qr ../site-edit-${{ github.sha }}.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-edit
+          path: site-edit-*.zip
+      - name: אריזת גרסה 4 היציבה
+        run: node scripts/icons.mjs legacy/v4/icons && cd legacy/v4 && zip -qr ../../site-edit-legacy-v4.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-edit-legacy-v4
+          path: site-edit-legacy-v4.zip
