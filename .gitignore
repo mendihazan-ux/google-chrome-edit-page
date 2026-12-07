@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.zip
+test-results/
+playwright-report/
+legacy/v4/icons/
+package-lock.json
